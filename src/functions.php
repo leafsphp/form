@@ -12,6 +12,12 @@ if (!function_exists('form') && class_exists('Leaf\App')) {
             \Leaf\Config::singleton('form', function () {
                 return new \Leaf\Form();
             });
+
+            if (\defined('LEAF_WORKER') && \LEAF_WORKER && \method_exists('Leaf\App', 'onWorkerRequest')) {
+                \Leaf\App::onWorkerRequest(function () {
+                    \Leaf\Config::get('form')->resetRequestState();
+                });
+            }
         }
 
         return \Leaf\Config::get('form');

@@ -511,6 +511,15 @@ class Form
     }
 
     /**
+     * Drop errors left by the previous request. Leaf calls this before each
+     * request in a worker, where one form() object serves them all.
+     */
+    public function resetRequestState(): void
+    {
+        $this->errors = [];
+    }
+
+    /**
      * Get validation errors
      * @return array
      */
